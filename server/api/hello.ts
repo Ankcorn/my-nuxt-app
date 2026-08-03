@@ -1,8 +1,10 @@
+import { trace } from '@opentelemetry/api'
+
 export default defineEventHandler(({ context }) => {
-    
-    console.log('hi from the server')
-  
+    const span = trace.getActiveSpan()
+    span?.setAttribute('app.endpoint', 'hello')
+
     return {
         hello: 'world'
-      }
-  });
+    }
+});
