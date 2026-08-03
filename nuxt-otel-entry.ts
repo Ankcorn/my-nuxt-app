@@ -101,7 +101,7 @@ const config: ResolveConfigFn = (env: CFPagesEnv) => {
 			url: 'https://otel.baselime.io/v1',
 			headers: { 'x-api-key': env.BASELIME_API_KEY },
 		},
-		service: { name: env.SERVICE_NAME },
+		service: { name: env.SERVICE_NAME, version: env.CF_PAGES_COMMIT_SHA },
 	}
 }
 // @ts-ignore
